@@ -52,8 +52,37 @@ $ ./configure --prefix=/usr --sysconfdir=/etc
 $ make
 # make install
 ```
-## OS X
-To successfuly build the OS X version, you'll need [dylibbundler](https://github.com/auriamg/macdylibbundler). 
+## macOS on Apple Silicon
+
+Use a native arm64 terminal, Xcode Command Line Tools and Homebrew.
+From the root of a fresh checkout, run
+
+```sh
+brew install autoconf automake libtool pkgconf gettext glib libpng sdl2-compat sdl3 python
+export PATH="$(brew --prefix gettext)/bin:$PATH"
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc
+make -j"$(sysctl -n hw.ncpu)"
+python3 tools/macos-bundle.py
+```
+
+For a release tarball that already includes `configure`, skip `autoreconf -fi`.
+The packaging script stages the install in a temporary directory, bundles
+Homebrew libraries (including SDL3 loaded by sdl2-compat), signs the app
+ad hoc and verifies the signature. Extract `Teo-ng-arm64.zip` and move
+`Teo-ng.app` to Applications. This local build is not notarized.
+
+To verify a launch, run the following command and quit the emulator normally.
+The log is written to the user cache directory outside the signed app.
+
+```sh
+/Applications/Teo-ng.app/Contents/MacOS/teo
+codesign --verify --deep --strict /Applications/Teo-ng.app
+```
+
+### Legacy OS X build
+
+To successfully build the OS X version, you'll need [dylibbundler](https://github.com/auriamg/macdylibbundler). 
 Using the prebuilt binary is recommended.
 
 **Install dependencies using [homebrew](https://brew.sh/) before the build.**

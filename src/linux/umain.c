@@ -595,7 +595,14 @@ int main(int argc, char *argv[])
     char version_name[]=PACKAGE_STRING" (Linux/SDL2) ";
 #endif
 
+#if PLATFORM_OSX
+    /* Finder may launch us with the signed bundle as working directory. */
+    gchar *logfile = g_build_filename(g_get_user_cache_dir(), "teo.log", NULL);
+    log_open(logfile);
+    g_free(logfile);
+#else
     log_open("teo.log");
+#endif
 
 #if defined ENABLE_NLS && ENABLE_NLS
     /* Setting the i18n environment */
