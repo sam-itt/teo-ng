@@ -15,6 +15,7 @@ SUBDIRS += doc
 endif
 
 EXTRA_DIST=	\
+	tools/macos-bundle.py \
 	README.md \
 	CHANGELOG.md \
 	ChangeLog \

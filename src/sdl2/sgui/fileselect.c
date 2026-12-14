@@ -24,6 +24,7 @@
 #include "file.h"
 #include "scandir.h"
 #include "logsys.h"
+#include "std.h"
 
 #define SGFS_NUMENTRIES   16            /* How many entries are displayed at once */
 
